@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bike Service Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: green;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkgreen;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bike Service Booking</h2>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="text" id="bikeModel" placeholder="Bike Model" required>
+      <input type="date" id="date" required>
+      <select id="serviceType">
+        <option value="General Service">General Service</option>
+        <option value="Water Wash">Water Wash</option>
+        <option value="Oil Change">Oil Change</option>
+        <option value="Full Service">Full Service</option>
+      </select>
+      <button type="submit">Book Now</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      
+      let name = document.getElementById("name").value;
+      let bikeModel = document.getElementById("bikeModel").value;
+      let date = document.getElementById("date").value;
+      let serviceType = document.getElementById("serviceType").value;
+
+      let phone = "918098771502"; // Country code + number
+      let message = `Hello, my name is ${name}. I want to book a ${serviceType} for my ${bikeModel} on ${date}.`;
+
+      let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank").focus();
+    });
+  </script>
+</body>
+</html>
